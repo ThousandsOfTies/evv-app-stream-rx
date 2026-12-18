@@ -56,7 +56,7 @@ flowchart LR
         O --> C["videoconvert\n-> RGB16"]
         C --> AS["appsink"]
     end
-    AS -- "raw RGB565 frame" --> APP["gar-stream-rx native"]
+    AS -- "raw RGB565 frame" --> APP["evv-app-stream-rx native"]
     APP -- "/dev/spidev0.0" --> ILI["ILI9341"]
     KY["KY-040\nGPIO chardev v2"] -- "rotate/press" --> APP
     APP -- "set_property()" --> S
@@ -218,7 +218,7 @@ cmake --build native/build
 ctest --test-dir native/build --output-on-failure
 ```
 
-LyraではRK3506 Buildroot SDKで生成した`gar-stream-rx`を配置し、上記envを読ませて
+LyraではRK3506 Buildroot SDKで生成した`evv-app-stream-rx`を配置し、上記envを読ませて
 BusyBox initから起動する。親workspaceで以下を実行する:
 
 ```bash
@@ -228,7 +228,7 @@ cp config/gar-stream-rx.target.env.example config/gar-stream-rx.target.env
 # WSLにはkernel module host tool用のgcc/flex/bison/m4が必要
 gar target build --workspace Local/GarStreamRx
 gar target prepare --workspace Local/GarStreamRx  # 初回またはrecipe更新時
-gar target configure --workspace Local/GarStreamRx --app gar-stream-rx --file config/gar-stream-rx.target.env
+gar target configure --workspace Local/GarStreamRx --app evv-app-stream-rx --file config/gar-stream-rx.target.env
 gar target deploy --workspace Local/GarStreamRx
 # 初回deployがreboot requiredと表示した場合
 ssh luckfox-lyra reboot

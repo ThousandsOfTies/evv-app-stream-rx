@@ -1,4 +1,4 @@
-# GarStreamRx native application
+# EvvStreamRx-Lyra native application
 
 This is the canonical RX implementation. Simulation and hardware builds use
 the same C++ source and the same Linux device contract:
@@ -17,7 +17,7 @@ between them. Build both from this directory: Ubuntu's aarch64 cross compiler
 and libraries are used for EC2; the RK3506 Buildroot SDK toolchain/sysroot must
 be used for Lyra so its C library and GStreamer ABI match the board image.
 
-The parent GarStreamRx workspace provides `scripts/build-native-rx.sh` for EC2
+The parent EvvStreamRx-Lyra workspace provides `scripts/build-native-rx.sh` for EC2
 and `scripts/build-native-rx-target.sh` for RK3506. Direct host tests:
 
 ```bash
