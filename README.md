@@ -95,7 +95,7 @@ flowchart LR
 3. **配線と実機起動** — 下記のLyra Plus標準配線と`/etc/gar/gar-stream-rx.env`を使い、
    同じ実行ファイル構成をBusyBox initから起動する。
 4. **リアルタイム性のチューニング**: artifact側のSPI上限と
-   `GAR_SPI_MAX_HZ`を合わせ、Cortex-A7 が選んだ解像度/fps で MJPEG を
+   `EVV_SPI_MAX_HZ`を合わせ、Cortex-A7 が選んだ解像度/fps で MJPEG を
    リアルタイムにソフトウェアデコードできるか確認し、できなければ
    解像度/fps を下げる。
 
@@ -142,14 +142,14 @@ pin 1〜20は左、pin 21〜40は右に並ぶ。
 正式アプリではソースを書き換えず、`/etc/gar/gar-stream-rx.env`へ記入する。例:
 
 ```dotenv
-GAR_GPIO_CHIP=/dev/gpiochip0
-GAR_SPI_DEVICE=/dev/spidev0.0
-GAR_SPI_MAX_HZ=24000000
-GAR_LCD_DC_GPIO=3
-GAR_LCD_RST_GPIO=2
-GAR_ENC_CLK_GPIO=8
-GAR_ENC_DT_GPIO=9
-GAR_ENC_SW_GPIO=10
+EVV_GPIO_CHIP=/dev/gpiochip0
+EVV_SPI_DEVICE=/dev/spidev0.0
+EVV_SPI_MAX_HZ=24000000
+EVV_LCD_DC_GPIO=3
+EVV_LCD_RST_GPIO=2
+EVV_ENC_CLK_GPIO=8
+EVV_ENC_DT_GPIO=9
+EVV_ENC_SW_GPIO=10
 ```
 
 ## 3. SPI 帯域幅に関する注記 (ビデオ経路にとって重要)
@@ -158,7 +158,7 @@ GAR_ENC_SW_GPIO=10
 上のデフォルト `spi-max-frequency` である 10MHz では、SPI バスだけで
 `10,000,000/8/153,600 ≈ 8fps` が上限になる — コマンドのオーバーヘッドを
 考慮する前の話。artifactのDTB overlayは24MHzを上限にしているため、まず
-`GAR_SPI_MAX_HZ=24000000`で確認する。この速度では短くまっすぐなジャンパー線が
+`EVV_SPI_MAX_HZ=24000000`で確認する。この速度では短くまっすぐなジャンパー線が
 かなり効くので、ブレッドボードの長いリード線を使う場合はクロックを
 下げる必要があるかもしれない。それでもフレームが追いつかない場合は、
 CPU デコード自体がボトルネックだと決めつける前に、native pipelineの
@@ -176,7 +176,7 @@ TXは`gar-stream/1`の`source_announce`をUDP 5601へ定期送信し、RXから�
 VPN、cloud networkではRX側だけに次を設定し、既知TXへunicast queryを送る。
 
 ```bash
-GAR_STREAM_DISCOVERY_PEERS=10.0.0.20,tx.example:5601
+EVV_STREAM_DISCOVERY_PEERS=10.0.0.20,tx.example:5601
 ```
 
 TXにはRX addressを設定しない。複数TXはSource一覧から切り替えられ、TXが一時的に
@@ -213,7 +213,7 @@ gar sim runtime start --workspace Local/GarStreamRx
 native source単体のhostテストは次で実行できる:
 
 ```bash
-cmake -S native -B native/build -DGAR_RX_BUILD_APP=OFF
+cmake -S native -B native/build -DEVV_RX_BUILD_APP=OFF
 cmake --build native/build
 ctest --test-dir native/build --output-on-failure
 ```
@@ -272,13 +272,13 @@ stock 6.1.84 imageにない`spi-rockchip.ko`/`spidev.ko`も同じrelease/vermagi
   `lib/gstreamer-1.0`と`runtime-libraries.txt`を確認する。実機rootfsへのGStreamer
   インストールは不要。
 - **TXがSource一覧に出ない**: TXが起動しているか、UDP 5601が双方向に通るか確認する。
-  broadcastが届かないnetworkではRX側の`GAR_STREAM_DISCOVERY_PEERS`へTX addressを追加する。
+  broadcastが届かないnetworkではRX側の`EVV_STREAM_DISCOVERY_PEERS`へTX addressを追加する。
 - **TXを選べるが映像が出ない**: TXログのreceiver一覧にこのRXが追加されているか、
   TXからRXへのUDP 5600が通るか確認する。
 
 ## KY-040のGPIO入力デバウンス
 
-`GAR_ENC_DEBOUNCE_US`で、CLK・DT・SWの入力フィルター要求値をマイクロ秒で指定します。
+`EVV_ENC_DEBOUNCE_US`で、CLK・DT・SWの入力フィルター要求値をマイクロ秒で指定します。
 アプリ単体の既定値は0、範囲は0〜1000000です。Productが機種ごとの初期値を明示し、
 シミュレータは0で物理タイミングの影響を避けます。
 Python版の初期化は`KY040(..., debounce_us=CONFIG["enc_debounce_us"])`です。

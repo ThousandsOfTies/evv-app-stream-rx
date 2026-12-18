@@ -515,22 +515,22 @@ int main(int argc, char** argv) {
         std::cerr << std::unitbuf;
         gst_init(&argc, &argv);
 
-        const auto gpio_chip = environment("GAR_GPIO_CHIP", "/dev/gpiochip0");
-        const auto stream_port = static_cast<std::uint16_t>(environment_u32("GAR_STREAM_RX_PORT", 5600));
+        const auto gpio_chip = environment("EVV_GPIO_CHIP", "/dev/gpiochip0");
+        const auto stream_port = static_cast<std::uint16_t>(environment_u32("EVV_STREAM_RX_PORT", 5600));
         Ili9341 display(
-            environment("GAR_SPI_DEVICE", "/dev/spidev0.0"),
-            environment_u32("GAR_SPI_MAX_HZ", 24000000),
+            environment("EVV_SPI_DEVICE", "/dev/spidev0.0"),
+            environment_u32("EVV_SPI_MAX_HZ", 24000000),
             gpio_chip,
-            environment_u32("GAR_LCD_DC_GPIO", 23),
-            environment_u32("GAR_LCD_RST_GPIO", 24)
+            environment_u32("EVV_LCD_DC_GPIO", 23),
+            environment_u32("EVV_LCD_RST_GPIO", 24)
         );
-        VideoMonitor monitor(display, stream_port, environment("GAR_STREAM_METRICS_PATH", ""));
+        VideoMonitor monitor(display, stream_port, environment("EVV_STREAM_METRICS_PATH", ""));
 
-        auto peers = parse_discovery_peers(environment("GAR_STREAM_DISCOVERY_PEERS", ""));
+        auto peers = parse_discovery_peers(environment("EVV_STREAM_DISCOVERY_PEERS", ""));
         peers.insert(peers.begin(), DiscoveryPeer{"255.255.255.255", kDefaultDiscoveryPort});
         SourceBrowser browser(
-            environment("GAR_STREAM_RECEIVER_ID", hostname() + "-rx"),
-            static_cast<std::uint16_t>(environment_u32("GAR_STREAM_DISCOVERY_PORT", 5601)),
+            environment("EVV_STREAM_RECEIVER_ID", hostname() + "-rx"),
+            static_cast<std::uint16_t>(environment_u32("EVV_STREAM_DISCOVERY_PORT", 5601)),
             stream_port,
             std::move(peers),
             [&monitor](std::vector<Source> sources) {
@@ -543,9 +543,9 @@ int main(int argc, char** argv) {
 
         Ky040 encoder(
             gpio_chip,
-            environment_u32("GAR_ENC_CLK_GPIO", 20),
-            environment_u32("GAR_ENC_DT_GPIO", 21),
-            environment_u32("GAR_ENC_SW_GPIO", 22),
+            environment_u32("EVV_ENC_CLK_GPIO", 20),
+            environment_u32("EVV_ENC_DT_GPIO", 21),
+            environment_u32("EVV_ENC_SW_GPIO", 22),
             [&monitor](int direction) {
                 std::cout << "[input] KY-040 rotate direction="
                           << (direction > 0 ? "+1" : "-1") << std::endl;
@@ -555,7 +555,7 @@ int main(int argc, char** argv) {
                 std::cout << "[input] KY-040 press" << std::endl;
                 invoke_main([&monitor] { monitor.press(); });
             },
-            environment_u32("GAR_ENC_DEBOUNCE_US", 0)
+            environment_u32("EVV_ENC_DEBOUNCE_US", 0)
         );
 
         GMainLoop* loop = g_main_loop_new(nullptr, FALSE);
@@ -567,10 +567,10 @@ int main(int argc, char** argv) {
         std::cout << "GarStreamRx native receiver running at " << kWidth << 'x' << kHeight
                   << '@' << kFps << "fps\n";
         std::cout << "[input] KY-040 gpio chip=" << gpio_chip
-                  << " clk=" << environment_u32("GAR_ENC_CLK_GPIO", 20)
-                  << " dt=" << environment_u32("GAR_ENC_DT_GPIO", 21)
-                  << " sw=" << environment_u32("GAR_ENC_SW_GPIO", 22)
-                  << " debounce_us=" << environment_u32("GAR_ENC_DEBOUNCE_US", 0) << std::endl;
+                  << " clk=" << environment_u32("EVV_ENC_CLK_GPIO", 20)
+                  << " dt=" << environment_u32("EVV_ENC_DT_GPIO", 21)
+                  << " sw=" << environment_u32("EVV_ENC_SW_GPIO", 22)
+                  << " debounce_us=" << environment_u32("EVV_ENC_DEBOUNCE_US", 0) << std::endl;
         g_main_loop_run(loop);
         encoder.stop();
         browser.stop();

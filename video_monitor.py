@@ -30,20 +30,20 @@ from source_browser import (
 )
 
 CONFIG = {
-    "enc_debounce_us": int(os.environ.get("GAR_ENC_DEBOUNCE_US", "0")),
+    "enc_debounce_us": int(os.environ.get("EVV_ENC_DEBOUNCE_US", "0")),
     "spi_bus": 0,
     "spi_device": 0,
     "spi_max_hz": 24_000_000,  # bump via `luckfox-config` SPI speed - see README bandwidth note
-    "dc_gpio": int(os.environ["GAR_LCD_DC_GPIO"]) if os.environ.get("GAR_LCD_DC_GPIO") else None,
-    "rst_gpio": int(os.environ["GAR_LCD_RST_GPIO"]) if os.environ.get("GAR_LCD_RST_GPIO") else None,
-    "enc_clk_gpio": int(os.environ["GAR_ENC_CLK_GPIO"]) if os.environ.get("GAR_ENC_CLK_GPIO") else None,
-    "enc_dt_gpio": int(os.environ["GAR_ENC_DT_GPIO"]) if os.environ.get("GAR_ENC_DT_GPIO") else None,
-    "enc_sw_gpio": int(os.environ["GAR_ENC_SW_GPIO"]) if os.environ.get("GAR_ENC_SW_GPIO") else None,
-    "receiver_id": os.environ.get("GAR_STREAM_RECEIVER_ID", f"{socket.gethostname()}-rx"),
-    "discovery_port": int(os.environ.get("GAR_STREAM_DISCOVERY_PORT", str(DEFAULT_DISCOVERY_PORT))),
-    "discovery_peers": os.environ.get("GAR_STREAM_DISCOVERY_PEERS", ""),
-    "stream_port": int(os.environ.get("GAR_STREAM_RX_PORT", str(DEFAULT_STREAM_PORT))),
-    "initial_source": os.environ.get("GAR_INITIAL_VIDEO_SOURCE", "AUTO"),
+    "dc_gpio": int(os.environ["EVV_LCD_DC_GPIO"]) if os.environ.get("EVV_LCD_DC_GPIO") else None,
+    "rst_gpio": int(os.environ["EVV_LCD_RST_GPIO"]) if os.environ.get("EVV_LCD_RST_GPIO") else None,
+    "enc_clk_gpio": int(os.environ["EVV_ENC_CLK_GPIO"]) if os.environ.get("EVV_ENC_CLK_GPIO") else None,
+    "enc_dt_gpio": int(os.environ["EVV_ENC_DT_GPIO"]) if os.environ.get("EVV_ENC_DT_GPIO") else None,
+    "enc_sw_gpio": int(os.environ["EVV_ENC_SW_GPIO"]) if os.environ.get("EVV_ENC_SW_GPIO") else None,
+    "receiver_id": os.environ.get("EVV_STREAM_RECEIVER_ID", f"{socket.gethostname()}-rx"),
+    "discovery_port": int(os.environ.get("EVV_STREAM_DISCOVERY_PORT", str(DEFAULT_DISCOVERY_PORT))),
+    "discovery_peers": os.environ.get("EVV_STREAM_DISCOVERY_PEERS", ""),
+    "stream_port": int(os.environ.get("EVV_STREAM_RX_PORT", str(DEFAULT_STREAM_PORT))),
+    "initial_source": os.environ.get("EVV_INITIAL_VIDEO_SOURCE", "AUTO"),
 }
 
 WIDTH, HEIGHT, FPS = 320, 240, 15

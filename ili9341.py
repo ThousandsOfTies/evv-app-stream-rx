@@ -17,7 +17,7 @@ from periphery import GPIO
 
 
 def _open_gpio(line, direction):
-    chip = os.environ.get("GAR_GPIO_CHIP")
+    chip = os.environ.get("EVV_GPIO_CHIP")
     return GPIO(chip, line, direction) if chip else GPIO(line, direction)
 
 # ILI9341 command set (subset)

@@ -21,7 +21,7 @@ The parent EvvStreamRx-Lyra workspace provides `scripts/build-native-rx.sh` for 
 and `scripts/build-native-rx-target.sh` for RK3506. Direct host tests:
 
 ```bash
-cmake -S . -B build -DGAR_RX_BUILD_APP=OFF -DBUILD_TESTING=ON
+cmake -S . -B build -DEVV_RX_BUILD_APP=OFF -DBUILD_TESTING=ON
 cmake --build build
 ctest --test-dir build --output-on-failure
 ```

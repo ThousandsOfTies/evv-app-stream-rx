@@ -14,7 +14,7 @@ from ili9341 import ILI9341
 from ky040 import KY040
 
 CONFIG = {
-    "enc_debounce_us": int(os.environ.get("GAR_ENC_DEBOUNCE_US", "0")),
+    "enc_debounce_us": int(os.environ.get("EVV_ENC_DEBOUNCE_US", "0")),
     "spi_bus": 0,
     "spi_device": 0,
     "spi_max_hz": 10_000_000,  # matches the Lyra's default spidev spi-max-frequency
